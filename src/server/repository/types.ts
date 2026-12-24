@@ -12,3 +12,11 @@ export type Pageable<T> = {
   limit: number
   totalPages: number
 }
+
+export const toPage = <T>(items: T[], total: number, { page, limit }: PageRequest): Pageable<T> => ({
+  items,
+  total,
+  page,
+  limit,
+  totalPages: Math.ceil(total / limit),
+})

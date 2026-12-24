@@ -11,7 +11,7 @@
 ## Prerequisites
 
 Check and invoke skills if needed:
-- Auth needed but not set up → `auth-setup` skill
+- Admin sign-in needed but not set up → `open-site` skill
 - Image upload needed → Comwit MCP `setup_storage` + its `nextSteps` command (Comwit Storage)
 - Image generation needed → `image-generation` skill
 - DB needed but not set up → Comwit MCP `setup_database` + its `nextSteps` command

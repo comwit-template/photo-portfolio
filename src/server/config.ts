@@ -20,6 +20,18 @@ export const config = {
     return process.env.NODE_ENV ?? "production";
   },
 
+  // Admin sign-in. The secret stays in env, never in this public source.
+  get ADMIN_AUTH_SECRET() {
+    return process.env.ADMIN_AUTH_SECRET;
+  },
+  // One-time values for `pnpm admin:create`; the command removes them from .env.
+  get ADMIN_INITIAL_EMAIL() {
+    return process.env.ADMIN_INITIAL_EMAIL;
+  },
+  get ADMIN_INITIAL_PASSWORD() {
+    return process.env.ADMIN_INITIAL_PASSWORD;
+  },
+
   // Project and App identifiers are not secrets. Project setup writes them to
   // the gitignored .env file; CG injects the same keys in production.
   get COMWIT_PROJECT() {

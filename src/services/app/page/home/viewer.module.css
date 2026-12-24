@@ -1,0 +1,123 @@
+.viewer {
+  --foot: var(--bar);
+  position: fixed;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  inset: 0;
+  outline: none;
+  overflow: hidden;
+  padding: 0;
+}
+.viewer::backdrop {
+  background: none;
+}
+/* 다른 사진은 그늘 속에 희미하게 남는다. */
+.scrim {
+  position: absolute;
+  animation: shade 0.35s ease-out;
+  background: color-mix(in srgb, var(--shade) 91%, transparent);
+  cursor: zoom-out;
+  inset: 0;
+  touch-action: pinch-zoom;
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+.viewer[data-closing] .scrim,
+.viewer[data-closing] .caption {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.picture {
+  --max-h: calc(100dvh - var(--foot) - env(safe-area-inset-bottom) - 64px);
+  position: absolute;
+  width: min(100vw - 2 * var(--gutter), var(--max-h) * var(--r));
+  height: auto;
+  margin: auto;
+  background-size: cover;
+  box-shadow:
+    0 2px 6px #1c2a3626,
+    0 40px 70px -30px #1c2a3666;
+  cursor: zoom-out;
+  inset: 32px 0 calc(var(--foot) + env(safe-area-inset-bottom) + 32px);
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+.ghost {
+  position: fixed;
+  max-width: none;
+  background-size: cover;
+}
+.caption {
+  position: absolute;
+  display: flex;
+  height: var(--foot);
+  align-items: center;
+  animation: shade 0.35s ease-out;
+  background: var(--shade);
+  box-sizing: content-box;
+  gap: 24px;
+  inset: auto 0 0;
+  padding: 0 var(--gutter) env(safe-area-inset-bottom);
+}
+.caption strong {
+  margin-right: 10px;
+  font-weight: 700;
+}
+.count {
+  margin-left: auto;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.controls {
+  display: flex;
+  margin-right: -10px;
+}
+.controls > * {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  border-radius: 2px;
+  font-weight: inherit;
+  padding: 0 10px;
+}
+.controls > *:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+@media (max-width: 800px) {
+  .viewer {
+    --foot: 104px;
+  }
+  .picture {
+    --max-h: calc(100dvh - var(--foot) - env(safe-area-inset-bottom) - 40px);
+    width: min(100vw - 24px, var(--max-h) * var(--r));
+    inset: 20px 0 calc(var(--foot) + env(safe-area-inset-bottom) + 20px);
+  }
+  .caption {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .controls {
+    width: calc(100% + 20px);
+    justify-content: space-between;
+    margin: 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .caption {
+    animation: none;
+  }
+}

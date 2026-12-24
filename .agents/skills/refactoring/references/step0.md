@@ -27,7 +27,7 @@ test -d src/server/auth && echo "AUTH_EXISTS" || echo "NO_AUTH"
 ```
 
 **If `NO_AUTH`:**
-- Invoke `auth-setup` skill using the Skill tool
+- Run the `open-site` skill; admin sign-in is already part of this project
 - Wait for completion before proceeding
 
 ### 3. Validate Setup
@@ -53,4 +53,4 @@ Report:
 - Do not ask whether to run the prerequisites; run them automatically. Still
   honor the explicit user checkpoint before creating a new Cloud resource
   (database name) or applying a migration.
-- Both the database connection and auth-setup MUST be complete before Step 1
+- Both the database connection and admin sign-in MUST be complete before Step 1

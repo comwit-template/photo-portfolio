@@ -25,7 +25,7 @@ export default function OfflinePage() {
     >
       <img
         decoding="sync"
-        src="/favicon.ico"
+        src="/icon-192.png"
         alt=""
         aria-hidden
         width={48}

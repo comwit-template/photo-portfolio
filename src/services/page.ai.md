@@ -32,7 +32,8 @@ page/layout/
   public `login` is outside `(dashboard)`. Only `(dashboard)/layout.tsx` mounts
   the guarded server `AdminLayout` and console chrome. Do not branch on pathname
   to hide a shared shell; public-prefix rewrites differ between server and browser.
-- The app-router service wrapper renders `<Suspense fallback={null}>` above the async service layout. Keep this structure before auth setup; the skill replaces the marked mock/session wiring.
+- The app-router service wrapper renders `<Suspense fallback={null}>` above the async service layout.
+- The `app` service has no login: `index.tsx` awaits `connection()` and `client.tsx` renders the header, footer and call dock around the page. The rules below are for the admin layout.
 - Server component (`index.tsx`): awaits basic `getMe()` and passes `initialUser: User | null` to the client adapter. Only Better Auth session/user fields belong in this result.
 - Client component (`client.tsx`): only calls `useUser.hydrate({ me: { data: initialUser } })` and renders children. Keep normal user-hook subscriptions, account effects, and interactive UI in child components (e.g. `content.tsx`). This prevents user mutations from rerendering the adapter and replaying an old server seed after logout. Consumers read `state.me.data` without initiating another load.
 - The auth boundary has no skeleton or anonymous shell. Separate member/profile/business table data loads lazily through separate queries after the user is known; see `state.ai.md`.
@@ -85,7 +86,7 @@ page/layout/
   - Overlays: `Dialog`, `Sheet`, `BottomSheet` (drag to dismiss), `Popover`, `DropdownMenu`, and `popup.confirm`/`popup.alert`/`popup.sheet` from `@/lib/popup`.
   - Notifications: `toast` from `@/lib/components/ui/toast` (never import `sonner` directly), `Alert`.
   - Display/data: `Card`, `Badge`, `Avatar`, `Skeleton`, `EmptyState`, `Separator`, `Tabs`, `Accordion`, `Collapsible`, `Table`, `DataTable` (server pagination), `Pagination`, `Pager`.
-  - Mobile apps: `Glass` and `Chat` (virtualized messages and composer) are preinstalled. App shells (`AppShell`/`TabShell`, `AppGroupLayout`, `AppScreen`/`DetailScreen`, `AppBar`, `BottomNav`/`TabBar`, `PullToRefresh`) are installed and routed by `app-setup` with `pnpm ui add app-shell app-screen`; `AppGroupLayout` (group layouts) and `AppScreen` (pages) are the only SSGOI transition boundaries. Do not recreate app bars, bottom navigation, scrollers, or boundaries.
+  - Mobile apps: `Glass` and `Chat` (virtualized messages and composer) are preinstalled. Do not recreate app bars, bottom navigation, scrollers, or boundaries.
 - Import scroll chrome (`ScrollChromeProvider`/`useScrollChrome`) and `useMobile` from `@comwit/ui`; they have no installed source files.
 - **Admin pages:** `@/services/admin/_components` contains only admin compositions: responsive `AdminShell`, `AdminPage`/`AdminSection`/`AdminPageHeader`, `AdminStatCard`/`AdminChartCard`/`AdminCharts`, `AdminDefinitionList`, `AdminListRow`, `AdminReasonDialog`, and card surface classes such as `adminCard`. Reuse UI controls (`TextField` + `Input`, `Chip`, `Avatar`, `EmptyState`, `DataTable`, etc.).
 - **Date/time inputs & bottom sheets**: `<Input type="date">` renders the shared `DatePicker` internally while keeping input-style `value` / `defaultValue`, `onChange(event)`, form submission/reset, and `min` / `max` / `required`. Use `DatePicker` directly for its string-valued `onChange`, locale, or picker labels. `DatePicker` / `TimePicker` / `MonthPicker` auto-switch desktop Popover ↔ mobile bottom sheet via `useMobile`. For imperative mobile sheets/confirms use `popup.sheet` / `popup.confirm` / `popup.alert`.

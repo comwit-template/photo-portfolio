@@ -1,20 +1,12 @@
 import Link from "next/link";
 
-import { Button } from "@/lib/components/ui/button";
-
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-display-lg text-muted-foreground">404</p>
-      <h1 className="text-display-sm text-foreground">
-        페이지를 찾을 수 없습니다
-      </h1>
-      <p className="text-body text-muted-foreground">
-        주소가 바뀌었거나, 삭제된 페이지일 수 있어요.
-      </p>
-      <Button asChild className="mt-4">
-        <Link href="/">홈으로 돌아가기</Link>
-      </Button>
+    <main className="flex min-h-dvh flex-col items-start justify-end gap-1 bg-shade p-8 text-[15px] font-medium text-ink">
+      <h1>없는 페이지예요.</h1>
+      <Link href="/" className="flex min-h-11 items-center underline underline-offset-[5px]">
+        첫 화면으로
+      </Link>
     </main>
   );
 }

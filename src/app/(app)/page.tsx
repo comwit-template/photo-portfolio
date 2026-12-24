@@ -1,11 +1,11 @@
-/**
- * Main page route
- *
- * TODO: When user makes their first request, replace this import with:
- * import HomePage from '@/lib/pages/home'
- */
-import FirstScreen from '@/services/app/page/first-screen'
+import { buildMetadata, siteConfig } from '@/lib/seo'
+import HomePage from '@/services/app/page/home'
+
+export const metadata = {
+  ...buildMetadata({ path: '/' }),
+  title: { absolute: siteConfig.title },
+}
 
 export default function Page() {
-  return <FirstScreen />
+  return <HomePage />
 }

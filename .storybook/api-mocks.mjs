@@ -32,6 +32,8 @@ export function apiMocks(root) {
         throw new Error(`Server implementation reached Storybook; mock the API index: ${source}`)
       }
       if (/^lib\/auth-client(?:\/|\.|$)/.test(relative)) {
+        const mock = path.join(root, '.storybook/mocks/auth-client.ts')
+        if (existsSync(mock)) return mock
         throw new Error(`Storybook auth mock required before connecting authentication: ${source}`)
       }
     },

@@ -86,7 +86,7 @@ function SegmentedControl<T extends string | null>({
               <span
                 className={cn(
                   'min-w-4 rounded-pill px-1 text-center text-micro font-semibold tabular-nums',
-                  active ? 'bg-primary/10 text-primary' : 'bg-foreground/10 text-muted-foreground'
+                  active ? 'bg-primary text-primary-foreground' : 'bg-foreground/10 text-muted-foreground'
                 )}
               >
                 {option.count.toLocaleString()}

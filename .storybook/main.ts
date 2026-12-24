@@ -25,6 +25,8 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     const { mergeConfig } = await import('vite')
     return mergeConfig(config, {
+      // 스토리는 언제나 API mock 을 거친다. 견본 안내 화면은 실제 앱에서 확인한다.
+      define: { 'process.env.NEXT_PUBLIC_SITE_MODE': JSON.stringify('live') },
       resolve: {
         alias: [
           { find: '@', replacement: fileURLToPath(new URL('../src', import.meta.url)) },

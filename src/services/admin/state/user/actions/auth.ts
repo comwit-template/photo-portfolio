@@ -1,11 +1,12 @@
-import { action } from '@comwit/state'
-import { adminRoutes } from '@/lib/admin-routes'
-import type { User, UserActions } from '../types'
-import { user } from '../model'
+import { action } from "@comwit/state"
+import { adminRoutes } from "@/lib/admin-routes"
+import { adminAuth } from "@/lib/auth-client/admin"
+import type { UserActions } from "../types"
+import { user } from "../model"
 
 type UserAuthActions = Pick<
   UserActions,
-  'signIn' | 'changePassword' | 'signOut'
+  "signIn" | "changePassword" | "signOut"
 >
 
 export const userAuthActions = action<UserAuthActions>(({ state }) => {
@@ -20,19 +21,11 @@ export const userAuthActions = action<UserAuthActions>(({ state }) => {
       password: string
     }): Promise<void> {
       this.model.isLoading = true
+
       try {
-        const nextUser: User = {
-          id: '1',
-          email,
-          name: 'Admin User',
-          username: email,
-          displayUsername: email,
-          image: null,
-          emailVerified: false,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        }
-        this.model.me.set(nextUser)
+        const { error } = await adminAuth.signIn.email({ email, password })
+        if (error) throw new Error(error.message)
+        window.location.href = adminRoutes.dashboard
       } finally {
         this.model.isLoading = false
       }
@@ -46,10 +39,14 @@ export const userAuthActions = action<UserAuthActions>(({ state }) => {
       newPassword: string
     }): Promise<void> {
       this.model.isLoading = true
+
       try {
-        if (!currentPassword) throw new Error('현재 비밀번호를 입력해주세요.')
-        if (newPassword.length < 8)
-          throw new Error('새 비밀번호는 8자 이상이어야 합니다.')
+        const { error } = await adminAuth.changePassword({
+          currentPassword,
+          newPassword,
+          revokeOtherSessions: true,
+        })
+        if (error) throw new Error(error.message)
       } finally {
         this.model.isLoading = false
       }
@@ -57,7 +54,10 @@ export const userAuthActions = action<UserAuthActions>(({ state }) => {
 
     async signOut(): Promise<void> {
       this.model.isLoading = true
+
       try {
+        const { error } = await adminAuth.signOut()
+        if (error) throw new Error(error.message)
         this.model.me.set(null)
         window.location.href = adminRoutes.login
       } finally {

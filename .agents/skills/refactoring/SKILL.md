@@ -62,9 +62,8 @@ bash .agents/skills/refactoring/knip-clean.sh
 
 ### Step 0: prerequisites
 
-Run `references/step0.md`. It connects the Comwit Cloud database through the
-Comwit MCP `setup_database` tool and invokes `auth-setup` when their
-prerequisites are missing.
+Run `references/step0.md`. In this project the schema, migration and admin sign-in
+already exist, so a missing database is connected through the `open-site` skill.
 
 ### Step 1: structure refactoring
 

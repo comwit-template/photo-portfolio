@@ -48,7 +48,7 @@ export function AdminShell({
   navGroups,
   onSignOut,
   signOutLabel = '로그아웃',
-  breadcrumbRoot = '어드민',
+  breadcrumbRoot = '관리자',
   homeHref,
   children,
 }: AdminShellProps) {

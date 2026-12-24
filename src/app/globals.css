@@ -2,16 +2,29 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 사이트의 색: 그늘 같은 연한 푸른 회색과 검정. 나머지 색은 사진에서만 나온다. 다른 색으로 만들 때 여기부터 바꾼다. */
+:root {
+  --brand: #0f1214;
+  --brand-foreground: #ffffff;
+  --brand-strong: #000000;
+  --brand-ink: #0f1214;
+  --brand-surface: #e6ebee;
+  --radius-scale: 0.3;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 그늘, 글자, 덜 중요한 글자, 가는 선 */
+  --shade: #cfd8de;
+  --ink: #0f1214;
+  --mute: #4b575f;
+  --hair: #0f121429;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-shade: var(--shade);
+  --color-paper: #ffffff;
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-hair: var(--hair);
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or

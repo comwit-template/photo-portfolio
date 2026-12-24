@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
   // brrrd runtime loads it from the packaged node_modules tree.
   serverExternalPackages: ["@libsql/isomorphic-ws"],
   reactStrictMode: false,
+  devIndicators: false,
   // `pnpm run build` type checks first in its own process (scripts/typecheck.mjs) and
   // stops on errors; Next's check inside `next build` would share the build's heap.
   typescript: { ignoreBuildErrors: true },
@@ -37,6 +38,10 @@ const nextConfig: NextConfig = {
   // request-time data. Partial Prefetching then fetches only the reusable shell.
   cacheComponents: true,
   partialPrefetching: true,
+  // Work pages stream their metadata. KakaoTalk, Daum and Naver are missing from Next's default bot
+  // list, so without this their share previews would find no title or photo inside <head>.
+  htmlLimitedBots:
+    /kakaotalk-scrap|Daum|Yeti|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|googleweblight/i,
   // Allow previews on managed hosts other than localhost so the dev server does not
   // block cross-origin HMR, scripts, and other development resources.
   // '**' also matches nested subdomains such as a.b.mvpstar.net.
@@ -44,7 +49,13 @@ const nextConfig: NextConfig = {
     "**.comwit.io",
     "**.mvpstar.ai",
   ],
+  // Keep `next dev` from rewriting AGENTS.md.
+  agentRules: false,
   experimental: {
+    // The build server can reuse an earlier build's cache and ship old styles with new HTML.
+    turbopackFileSystemCacheForBuild: false,
+    // The service layout reads request data in one client boundary. Validate only segments that declare `instant`.
+    instantInsights: { validationLevel: "manual-warning" },
     // Reuse static RSC payloads for the lifetime of this deployment. Dynamic
     // payloads always revalidate, matching the service worker's cache boundary.
     staleTimes: {
