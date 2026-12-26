@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import Link from 'next/link'
 import { Button } from '@/lib/components/ui/button'
 import type { WorkView } from '@/lib/site'
 import styles from './series-detail.module.css'
@@ -84,6 +85,9 @@ export function Reel({ work, start }: { work: WorkView; start: number }) {
       </ol>
       <div className={styles.caption}>
         <h1>{work.title}</h1>
+        <Link className={styles.inquire} href={`/contact?work=${work.id}`}>
+          이 시리즈로 촬영 문의
+        </Link>
         <p aria-live="polite">{photos[at].label}</p>
         <p className={styles.count}>
           {at + 1} / {photos.length}

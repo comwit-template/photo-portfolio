@@ -27,7 +27,6 @@ export default function SeriesDetail() {
       <div className={styles.about}>
         <p className={styles.field}>{item.field}</p>
         <p>{item.summary}</p>
-        <Link href={`/contact?work=${item.id}`}>이런 촬영 문의하기</Link>
       </div>
       {next ? <Next work={next} /> : null}
     </article>
@@ -59,7 +58,7 @@ function Next({ work }: { work: WorkView }) {
 function NotFound() {
   return (
     <div className={styles.missing}>
-      <h1>없는 시리즈예요.</h1>
+      <h1>시리즈를 찾을 수 없습니다.</h1>
       <Link href="/series">{siteCopy.label.series} 보기</Link>
     </div>
   )

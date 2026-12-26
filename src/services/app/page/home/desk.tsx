@@ -19,7 +19,11 @@ const { table: words } = siteCopy
 export function Desk({ works }: { works: WorkView[] }) {
   const { company, hero } = useContent()
   const table = useTable((state) => ({ gathered: state.gathered, actions: state.actions }))
-  const { gathered } = table
+  const gathered = table.gathered ?? false
+  // 첫 방문에만 화면 폭을 따르고, 이후에는 방문자가 고른 배치를 유지한다.
+  useLayoutEffect(() => {
+    if (table.gathered === null) table.actions.arrange(window.matchMedia('(max-width: 800px)').matches)
+  }, [table.gathered, table.actions])
   const root = useRef<HTMLDivElement>(null)
   /** 바꾸기 직전에 사진이 있던 자리. */
   const before = useRef<Map<string, DOMRect> | null>(null)
@@ -73,7 +77,7 @@ export function Desk({ works }: { works: WorkView[] }) {
         </div>
       </div>
       {all.length === 0 ? (
-        <p className={styles.empty}>곧 사진을 올릴게요.</p>
+        <p className={styles.empty}>현재 공개한 시리즈가 없습니다.</p>
       ) : gathered ? (
         <Gathered groups={groups} />
       ) : (

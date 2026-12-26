@@ -210,6 +210,11 @@
   .group h2 a {
     display: flex;
     gap: 10px;
+    color: var(--mute);
+  }
+  .group h2 span {
+    order: -1;
+    color: var(--ink);
   }
   .prints {
     display: grid;

@@ -80,10 +80,10 @@
 .field {
   color: var(--mute);
 }
-.about a {
-  grid-column: 2;
-  justify-self: start;
-  margin-top: 20px;
+.inquire {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -131,7 +131,7 @@
 @media (max-width: 800px) {
   /* 세운 사진도 눕힌 사진도 같은 자리에서 넘긴다. */
   .reel {
-    --foot: 96px;
+    --foot: 140px;
     --h: calc(100svh - var(--bar) - var(--foot) - 24px);
   }
   .track {
@@ -176,11 +176,9 @@
   .about {
     padding-top: 40px;
   }
-  .about a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    margin-top: 8px;
+  .inquire {
+    order: 1;
+    width: 100%;
   }
   .next > span:first-child {
     display: block;

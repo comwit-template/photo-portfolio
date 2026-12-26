@@ -67,6 +67,10 @@
     grid-template-columns: auto 1fr auto;
     margin-bottom: 14px;
   }
+  .series header p.field {
+    order: -1;
+    color: var(--ink);
+  }
   .summary {
     grid-column: 1 / -1;
     grid-row: 2;

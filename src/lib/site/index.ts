@@ -21,8 +21,8 @@ export const photoSchema = z.object({
 })
 /** 하나만 고르는 답들. 같은 답이 두 번 있으면 어느 것을 눌렀는지 알 수 없다. */
 const unique = (list: string[]) => new Set(list).size === list.length
-const options = z
-  .array(line(16))
+const options = (max: number) => z
+  .array(line(max))
   .min(1, '고를 답을 하나 이상 적어 주세요.')
   .max(10, '답은 10개까지 넣을 수 있어요.')
   .refine(unique, '같은 답이 두 번 있어요.')
@@ -65,7 +65,7 @@ export const siteContentSchema = z.object({
     records: z.array(z.object({ title: line(16), lines: z.array(line(80)).max(40) })).max(6),
   }),
   /** 문의에서 하나만 고르는 답. */
-  choices: z.object({ budgets: options, timings: options }),
+  choices: z.object({ budgets: options(20), timings: options(16) }),
   contact: z.object({ title: line(40), body: line(120) }),
 })
 export type SiteContent = z.infer<typeof siteContentSchema>
@@ -119,9 +119,9 @@ export function formatPhone(value: string) {
 export const inquirySchema = z.object({
   /** 보고 마음에 들어 한 시리즈. */
   workId: workId.nullable(),
-  services: z.array(z.string().trim().min(1).max(16)).min(1, '찍을 것을 골라 주세요.').max(8),
-  budget: z.string().trim().min(1, '예산을 골라 주세요.').max(16),
-  timing: z.string().trim().min(1, '시기를 골라 주세요.').max(16),
+  services: z.array(z.string().trim().min(1).max(16)).min(1, '촬영 분야를 선택해 주세요.').max(8),
+  budget: z.string().trim().min(1, '예산을 선택해 주세요.').max(20),
+  timing: z.string().trim().min(1, '촬영 희망 시기를 선택해 주세요.').max(16),
   /** 촬영할 곳. */
   place: optional(40),
   name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 쓸 수 있어요.'),
@@ -131,7 +131,7 @@ export const inquirySchema = z.object({
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
   email: z.union([z.literal(''), z.email('이메일 주소를 확인해 주세요.').max(100)]),
   note: optional(1000),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '문의 양식을 이용하려면 개인정보 수집·이용에 동의해 주세요.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

@@ -83,8 +83,8 @@
 .info a:hover {
   color: var(--ink);
 }
-.sample {
-  flex-basis: 100%;
+.site main:last-child {
+  padding-bottom: 24px;
 }
 
 @media (max-width: 800px) {

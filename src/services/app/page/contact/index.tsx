@@ -1,6 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { sampleSite } from '@/lib/site-mode'
 import { workId } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
@@ -17,21 +18,25 @@ export default function ContactPage() {
     <div className={styles.page}>
       <header>
         <h1>{contact.title}</h1>
-        <p>{contact.body}</p>
-        <address>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-          {company.phone ? <a href={`tel:${company.phone}`}>{company.phone}</a> : null}
-          {company.instagram ? (
-            <a
-              href={`https://www.instagram.com/${company.instagram}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              @{company.instagram}
-            </a>
-          ) : null}
-          {company.area ? <span>{company.area}</span> : null}
-        </address>
+        {!inquiry.sent ? <p>{contact.body}</p> : null}
+        {sampleSite ? (
+          !inquiry.sent && <p>체험용 양식은 문의를 전송하지 않습니다. 실제 개인정보 대신 예시를 입력해 주세요.</p>
+        ) : (
+          <address>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            {company.phone ? <a href={`tel:${company.phone}`}>{company.phone}</a> : null}
+            {company.instagram ? (
+              <a
+                href={`https://www.instagram.com/${company.instagram}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                @{company.instagram}
+              </a>
+            ) : null}
+            {company.area ? <span>{company.area}</span> : null}
+          </address>
+        )}
       </header>
       {inquiry.sent ? (
         <ContactSent sent={inquiry.sent} onReset={inquiry.actions.reset} />

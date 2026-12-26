@@ -24,6 +24,7 @@
 }
 
 .form {
+  min-width: 0;
   max-width: 760px;
 }
 .field {
@@ -147,8 +148,10 @@
 .picked > div {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
 }
 .picked img {
+  flex: none;
   width: calc(96px * var(--r));
   height: 96px;
 }

@@ -20,7 +20,7 @@ export default function AboutPage() {
         </div>
       </div>
       <section className={styles.block}>
-        <h2>찍는 것</h2>
+        <h2>촬영 분야</h2>
         <dl>
           {about.services.map(({ title, body }) => (
             <div key={title}>
@@ -30,7 +30,7 @@ export default function AboutPage() {
           ))}
           {company.area ? (
             <div>
-              <dt>찍으러 가는 곳</dt>
+              <dt>촬영 지역</dt>
               <dd>{company.area}</dd>
             </div>
           ) : null}

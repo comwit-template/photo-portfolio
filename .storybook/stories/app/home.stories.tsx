@@ -18,11 +18,13 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-export const Default: Story = { name: '흩어 놓기' }
+export const Default: Story = { name: '기본 배치' }
 export const Moved: Story = {
   name: '사진 옮기기',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
+    const scatter = await canvas.findByRole('button', { name: table.scatter })
+    if (scatter.getAttribute('aria-pressed') === 'false') await userEvent.click(scatter)
     const print = await canvas.findByRole('button', { name: firstName })
     await waitFor(() => expect(print).toBeVisible())
     const box = print.getBoundingClientRect()
@@ -37,11 +39,12 @@ export const Moved: Story = {
   },
 }
 export const Gathered: Story = {
-  name: '모아 보기',
+  name: table.gather,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const [last] = works.slice(-1)
-    await userEvent.click(await canvas.findByRole('button', { name: table.gather }))
+    const gather = await canvas.findByText(table.gather)
+    if (gather.getAttribute('aria-pressed') === 'false') await userEvent.click(gather)
     await expect(
       await canvas.findByRole('link', { name: new RegExp(last.title) }),
     ).toBeVisible()

@@ -47,7 +47,9 @@ export const sendActions = action<InquiryActions>(({ state }) => {
         }
       } catch (error) {
         this.model.error =
-          error instanceof Error ? error.message : '문의를 보내지 못했어요. 다시 눌러 주세요.'
+          sampleSite
+            ? '문의 내용을 표시할 수 없습니다. 다시 시도해 주세요.'
+            : error instanceof Error ? error.message : '문의를 보내지 못했습니다. 다시 시도해 주세요.'
       } finally {
         this.model.isSending = false
       }

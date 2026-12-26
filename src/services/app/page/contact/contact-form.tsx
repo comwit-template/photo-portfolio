@@ -166,7 +166,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
             </div>
           ))}
         </dl>
-        <p className={styles.quiet}>{consent.note}</p>
+        {!sampleSite ? <p className={styles.quiet}>{consent.note}</p> : null}
       </FieldGroup>
 
       <div className={styles.send}>
@@ -176,7 +176,7 @@ export function ContactForm({ from }: { from: WorkView | null }) {
           </p>
         ) : null}
         {sampleSite ? (
-          <p>견본 사이트예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.</p>
+          <p>입력 내용은 이 브라우저에만 저장합니다. 문의와 사진은 전송하지 않습니다.</p>
         ) : null}
         <Button
           type="submit"
@@ -185,7 +185,9 @@ export function ContactForm({ from }: { from: WorkView | null }) {
           disabled={inquiry.isSending}
           className={styles.submit}
         >
-          {inquiry.isSending ? '보내는 중…' : form.submit}
+          {sampleSite
+            ? inquiry.isSending ? '확인 중…' : '문의 내용 미리보기'
+            : inquiry.isSending ? '보내는 중…' : form.submit}
         </Button>
       </div>
     </form>

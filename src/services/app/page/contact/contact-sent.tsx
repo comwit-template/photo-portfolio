@@ -30,16 +30,16 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
   return (
     <div className={styles.sent}>
       <h2 ref={title} tabIndex={-1}>
-        {sampleSite ? '이렇게 접수돼요.' : '문의를 보냈어요.'}
+        {sampleSite ? '체험용 문의는 접수되지 않습니다.' : '촬영 문의를 접수했습니다.'}
       </h2>
       <p className={styles.quiet}>
         {sampleSite
-          ? '견본 사이트라 실제로 접수되지 않았어요. 적은 내용은 이 브라우저에만 남아 있어요.'
-          : '읽어 보고 적어 주신 연락처로 답할게요.'}
+          ? '입력 내용은 이 브라우저에서만 확인할 수 있습니다. 사진은 전송하지 않았습니다.'
+          : '아직 촬영 예약은 확정되지 않았습니다. 문의를 확인한 뒤 남겨 주신 연락처로 답변드립니다.'}
       </p>
       {sent.failedPhotos ? (
         <p role="alert" className={styles.error}>
-          사진 {sent.failedPhotos}장은 올리지 못했어요. 연락드릴 때 알려 주세요.
+          사진 {sent.failedPhotos}장을 {sampleSite ? '읽지 못했습니다.' : '첨부하지 못했습니다. 상담 시 알려 주세요.'}
         </p>
       ) : null}
       <dl>

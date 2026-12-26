@@ -92,6 +92,14 @@ it('저장소가 멈춰도 문의는 남는다', async () => {
   expect(await inquiryRepository.findById(id)).not.toBeNull()
 })
 
+it('견본에 있는 가장 긴 예산 구간도 관리자와 문의 양식에서 그대로 쓴다', async () => {
+  const budget = choices.budgets.reduce((a, b) => a.length > b.length ? a : b)
+  await adminSite.save(sampleData.content)
+  await inquiry.create({ ...input, budget }, [])
+  const { items } = await adminInquiry.findAll({ status: null }, page)
+  expect(items[0].budget).toBe(budget)
+})
+
 it('동의가 없거나 빈칸이 있으면 받지 않는다', async () => {
   for (const wrong of [
     { agreed: false },

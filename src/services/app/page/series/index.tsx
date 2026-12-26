@@ -16,7 +16,7 @@ export default function SeriesPage() {
   return (
     <div className={styles.page}>
       <h1 className="sr-only">{siteCopy.label.series}</h1>
-      {items.length === 0 ? <p className={styles.empty}>곧 사진을 올릴게요.</p> : null}
+      {items.length === 0 ? <p className={styles.empty}>현재 공개한 시리즈가 없습니다.</p> : null}
       {items.map((item) => (
         <Strip key={item.id} work={item} />
       ))}
@@ -34,7 +34,7 @@ function Strip({ work }: { work: WorkView }) {
         <h2>
           <Link href={href}>{work.title}</Link>
         </h2>
-        <p>{work.field}</p>
+        <p className={styles.field}>{work.field}</p>
         <p className={styles.summary}>{work.summary}</p>
         <p className={styles.count}>{work.photos.length}장</p>
       </header>
